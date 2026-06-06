@@ -2,26 +2,162 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+
+/* ── Wonderland Color System ─────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg: #F5F0E8;              /* warm parchment — old book page */
+  --bg-card: #FFFFFF;
+  --bg-nav: #1A1A2E;          /* deep midnight — down the rabbit hole */
+
+  /* Text */
+  --text-primary: #1A1A2E;
+  --text-secondary: #5C4B3A;
+  --text-muted: #9CA3AF;
+  --text-nav: #E8DDD0;
+
+  /* Mad Hatter Gold (primary) */
+  --accent: #F59E0B;
+  --accent-light: #FEF3C7;
+  --accent-dark: #92400E;
+
+  /* Cheshire Purple (secondary) */
+  --cheshire: #8B5CF6;
+  --cheshire-light: #EDE9FE;
+  --cheshire-dark: #5B21B6;
+
+  /* Alice Blue (tertiary) */
+  --alice: #3B82F6;
+  --alice-light: #DBEAFE;
+
+  /* Wonderland teal (India topic) */
+  --wonderland: #0D9488;
+
+  /* Borders */
+  --border: #E8DDD0;           /* warm parchment border */
+  --border-card: #EDE8DF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* ── Animations ─────────────────────────────────────────────── */
+
+/* Cheshire Cat: cat body fades out, grin lingers */
+@keyframes cheshire-body {
+  0%   { opacity: 1; transform: scale(1) translateX(0); }
+  70%  { opacity: 1; transform: scale(1) translateX(0); }
+  82%  { opacity: 0; transform: scale(0.9) translateX(4px); }
+  85%  { opacity: 0; }
+  95%  { opacity: 0; }
+  100% { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+@keyframes cheshire-grin {
+  0%   { opacity: 0; }
+  75%  { opacity: 0; }
+  82%  { opacity: 1; }
+  93%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes cat-walk {
+  0%   { left: 0%; }
+  70%  { left: 82%; opacity: 1; }
+  83%  { left: 95%; opacity: 0; }
+  84%  { left: 0%; opacity: 0; }
+  100% { left: 0%; opacity: 1; }
+}
+
+@keyframes track-fill {
+  0%   { width: 0%; }
+  70%  { width: 82%; }
+  83%  { width: 100%; }
+  84%  { width: 0%; }
+  100% { width: 0%; }
+}
+
+@keyframes grin-slide {
+  0%   { opacity: 0; left: 0%; }
+  75%  { opacity: 0; }
+  80%  { opacity: 1; left: 85%; }
+  92%  { opacity: 1; left: 90%; }
+  99%  { opacity: 0; }
+  100% { opacity: 0; left: 0%; }
+}
+
+@keyframes rabbit-hop {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes wonder-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(0.97); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Utility Classes ─────────────────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .animate-cheshire-body {
+    animation: cheshire-body 3.5s ease-in-out infinite;
+  }
+
+  .animate-cheshire-grin {
+    animation: cheshire-grin 3.5s ease-in-out infinite;
+  }
+
+  .animate-cat-walk {
+    animation: cat-walk 3.5s ease-in-out infinite;
+  }
+
+  .animate-track-fill {
+    animation: track-fill 3.5s ease-in-out infinite;
+  }
+
+  .animate-grin-slide {
+    animation: grin-slide 3.5s ease-in-out infinite;
+  }
+
+  .animate-rabbit-hop {
+    animation: rabbit-hop 0.6s ease-in-out infinite;
+  }
+
+  .animate-wonder-pulse {
+    animation: wonder-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out forwards;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 }
